@@ -2,16 +2,24 @@
   "compilerOptions": {
     "allowImportingTsExtensions": true,
     "baseUrl": ".",
+    "declaration": true,
     "emitDeclarationOnly": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
     "jsxImportSource": "preact",
     "paths": {
-      "@/*": ["./src/*"],
-      "@formbricks/survey-ui": ["../survey-ui"]
+      "@/*": [
+        "./src/*"
+      ],
+      "@formbricks/survey-ui": [
+        "../survey-ui"
+      ]
     },
     "resolveJsonModule": true
   },
-  "extends": "@formbricks/config-typescript/js-library.json",
-  "include": ["src", "../types/surveys.d.ts"]
+  "extends": "../config-typescript/js-library.json",
+  "include": [
+    "src",
+    "../types/surveys.d.ts"
+  ]
 }

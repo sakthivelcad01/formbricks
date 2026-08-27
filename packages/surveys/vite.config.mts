@@ -47,6 +47,7 @@ const config = ({ mode }) => {
         react: "preact/compat",
         "react-dom": "preact/compat",
         "react/jsx-runtime": "preact/jsx-runtime",
+        "@formbricks/types": resolve(__dirname, "../types"),
       },
     },
     define: {
@@ -146,12 +147,12 @@ const config = ({ mode }) => {
       stubSurveyUiStylesForVitest(),
       copyCompiledAssetsPlugin({ filename: "surveys", distDir: resolve(__dirname, "dist") }),
       process.env.ANALYZE === "true" &&
-        visualizer({
-          filename: resolve(__dirname, "stats.html"),
-          open: false,
-          gzipSize: true,
-          brotliSize: true,
-        }),
+      visualizer({
+        filename: resolve(__dirname, "stats.html"),
+        open: false,
+        gzipSize: true,
+        brotliSize: true,
+      }),
     ],
   });
 };

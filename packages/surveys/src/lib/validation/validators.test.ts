@@ -91,7 +91,7 @@ describe("validators", () => {
 
     test("should reject patterns longer than 512 chars", () => {
       const longPattern = "a".repeat(513);
-      const consoleSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+      const consoleSpy = vi.spyOn(console, "warn").mockImplementation(() => { });
       const result = validators.pattern.check("test", { pattern: longPattern }, {} as TSurveyElement);
       expect(result.valid).toBe(false);
       expect(consoleSpy).toHaveBeenCalled();
@@ -100,7 +100,7 @@ describe("validators", () => {
 
     test("should reject values longer than 4096 chars", () => {
       const longValue = "a".repeat(4097);
-      const consoleSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+      const consoleSpy = vi.spyOn(console, "warn").mockImplementation(() => { });
       const result = validators.pattern.check(longValue, { pattern: ".*" }, {} as TSurveyElement);
       expect(result.valid).toBe(false);
       expect(consoleSpy).toHaveBeenCalled();
@@ -108,7 +108,7 @@ describe("validators", () => {
     });
 
     test("should handle invalid regex gracefully", () => {
-      const consoleSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+      const consoleSpy = vi.spyOn(console, "warn").mockImplementation(() => { });
       const result = validators.pattern.check("test", { pattern: "[invalid" }, {} as TSurveyElement);
       expect(result.valid).toBe(true); // Returns valid for invalid regex
       expect(consoleSpy).toHaveBeenCalled();
@@ -124,6 +124,11 @@ describe("validators", () => {
   describe("email", () => {
     test("should return valid true for valid email", () => {
       const result = validators.email.check("test@example.com", {}, {} as TSurveyElement);
+      expect(result.valid).toBe(true);
+    });
+
+    test("should return valid true for email with leading or trailing whitespace", () => {
+      const result = validators.email.check("  test@example.com  ", {}, {} as TSurveyElement);
       expect(result.valid).toBe(true);
     });
 
@@ -151,6 +156,11 @@ describe("validators", () => {
   describe("url", () => {
     test("should return valid true for valid URL", () => {
       const result = validators.url.check("https://example.com", {}, {} as TSurveyElement);
+      expect(result.valid).toBe(true);
+    });
+
+    test("should return valid true for valid URL with leading or trailing whitespace", () => {
+      const result = validators.url.check("  https://example.com  ", {}, {} as TSurveyElement);
       expect(result.valid).toBe(true);
     });
 

@@ -12,7 +12,7 @@ export const validateEmail = (email: string): boolean => {
   // This avoids "super-linear runtime" warnings by sticking to specific allowed characters
   // rather than negated character classes where possible, and avoiding nested quantifiers.
   const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-  return emailRegex.test(email);
+  return emailRegex.test(email.trim());
 };
 
 /**
@@ -21,7 +21,7 @@ export const validateEmail = (email: string): boolean => {
 export const validateUrl = (url: string): boolean => {
   try {
     // Use URL constructor for validation
-    new URL(url);
+    new URL(url.trim());
     return true;
   } catch {
     return false;
